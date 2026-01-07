@@ -1,0 +1,8 @@
+{
+  "name": "Copy of ARSENDA RPM GENERATOR",
+  "description": "Full Webview Android Optimized AI Lesson Plan Generator for SMP Teachers.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

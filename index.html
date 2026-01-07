@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#4338ca">
+  <title>Modul Ajar Generator Bot</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sat: env(safe-area-inset-top);
+      --sab: env(safe-area-inset-bottom);
+    }
+    
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #ffffff;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+      overflow: hidden; /* Prevent body scroll for app-like feel */
+      height: 100vh;
+      width: 100vw;
+      position: fixed;
+    }
+    
+    /* UI elements should not be selectable to feel like a native app */
+    .ui-no-select {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .markdown-body {
+      color: #1e293b;
+      line-height: 1.7;
+      word-wrap: break-word;
+      user-select: text; /* Allow text selection in the result */
+      -webkit-user-select: text;
+    }
+    
+    .markdown-body h1 { @apply text-xl font-extrabold mb-4 border-b pb-2 text-indigo-900; text-align: center; }
+    .markdown-body h2 { @apply text-base font-bold mt-6 mb-3 text-indigo-800 border-l-4 border-indigo-500 pl-3 bg-slate-50 py-1.5; }
+    .markdown-body h3 { @apply text-sm font-bold mt-5 mb-2 text-indigo-700 uppercase tracking-wide; }
+    .markdown-body p { @apply mb-3 text-sm leading-relaxed text-slate-700; }
+    
+    /* Global Table Styling */
+    .markdown-body table { 
+      @apply w-full border-collapse mb-6 text-[11px];
+    }
+    
+    /* Default Data Tables */
+    .markdown-body table:not(.signature-table) {
+      @apply border border-slate-200 rounded-lg overflow-hidden;
+      display: table; /* Allow normal table layout for non-signature */
+    }
+    .markdown-body table:not(.signature-table) th, 
+    .markdown-body table:not(.signature-table) td { 
+      @apply border border-slate-200 p-2 text-left; 
+    }
+    .markdown-body table:not(.signature-table) th { @apply bg-slate-100 font-bold; }
+
+    /* SIGNATURE TABLE (Borderless) */
+    .markdown-body table.signature-table,
+    .markdown-body table.signature-table th,
+    .markdown-body table.signature-table td {
+      border: none !important;
+      background: transparent !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+    .markdown-body table.signature-table thead {
+      display: none; /* Hide Markdown table header row for signature */
+    }
+
+    @media print {
+      .print\:hidden { display: none !important; }
+      body { overflow: auto; position: static; height: auto; }
+    }
+    
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .animate-app-screen { animation: fadeInScale 0.3s ease-out; }
+  </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "react-markdown": "https://esm.sh/react-markdown@^10.1.0",
+    "remark-gfm": "https://esm.sh/remark-gfm@^4.0.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="ui-no-select">
+  <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
